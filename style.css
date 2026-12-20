@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+    min-height: 100vh;
+    padding: 40px 15px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 38px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+}
+
+h1 {
+    color: #173b70;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: #475569;
+    text-align: center;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #15803d;
+    margin: 20px 0;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #f8fafc;
+    transition: 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+p {
+    padding: 13px;
+    margin: 10px 0;
+    background: #f1f5f9;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+    color: #334155;
+    line-height: 1.5;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #1e40af;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 25px 20px;
+        margin: 15px auto;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}

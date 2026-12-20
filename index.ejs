@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cognifyz | Student Registration</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Cognifyz Internship</h1>
+        <h2>Student Registration Form</h2>
+
+        <% if (!student) { %>
+
+            <form action="/submit" method="POST">
+
+                <!-- Full Name -->
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    minlength="3"
+                    maxlength="60"
+                    pattern="[A-Za-z ]+"
+                    title="Enter a valid name using letters and spaces only"
+                    autocomplete="name"
+                    required
+                >
+
+                <!-- Email -->
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    maxlength="100"
+                    autocomplete="email"
+                    required
+                >
+
+                <!-- Phone -->
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[6-9][0-9]{9}"
+                    minlength="10"
+                    maxlength="10"
+                    inputmode="numeric"
+                    title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9"
+                    autocomplete="tel"
+                    required
+                >
+
+                <!-- College -->
+                <label for="college">College Name</label>
+                <input
+                    type="text"
+                    id="college"
+                    name="college"
+                    placeholder="Enter your college name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                >
+
+                <!-- Course -->
+                <label for="course">Course</label>
+                <input
+                    type="text"
+                    id="course"
+                    name="course"
+                    placeholder="Enter your course"
+                    minlength="2"
+                    maxlength="60"
+                    required
+                >
+
+                <!-- Submit -->
+                <button type="submit">
+                    Register Now
+                </button>
+
+            </form>
+
+        <% } else { %>
+
+            <h2><%= message %></h2>
+
+            <h3>Registered Student Details</h3>
+
+            <p>
+                <strong>Name:</strong>
+                <%= student.name %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= student.email %>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <%= student.phone %>
+            </p>
+
+            <p>
+                <strong>College:</strong>
+                <%= student.college %>
+            </p>
+
+            <p>
+                <strong>Course:</strong>
+                <%= student.course %>
+            </p>
+
+            <a href="/">
+                Register Another Student
+            </a>
+
+        <% } %>
+
+    </div>
+
+</body>
+</html>

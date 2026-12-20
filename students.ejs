@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records | Cognifyz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .summary {
+            margin-bottom: 22px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Student Records</h1>
+            <p class="subtitle">Cognifyz Internship Management Portal</p>
+        </div>
+
+        <a href="/" class="btn">+ Register Student</a>
+    </header>
+
+    <div class="card">
+
+        <div class="summary">
+            Total Registered Students: <%= students.length %>
+        </div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name, email, college or course..."
+            onkeyup="searchStudents()"
+        >
+
+        <div class="table-wrapper">
+
+            <table id="studentTable">
+
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>College</th>
+                        <th>Course</th>
+                        <th>Registered At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% students.forEach((student, index) => { %>
+
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= student.name %></td>
+                            <td><%= student.email %></td>
+                            <td><%= student.phone %></td>
+                            <td><%= student.college %></td>
+                            <td><%= student.course %></td>
+                            <td><%= student.created_at %></td>
+                        </tr>
+
+                    <% }) %>
+
+                    <% if (students.length === 0) { %>
+                        <tr>
+                            <td colspan="7" class="empty">
+                                No student records found.
+                            </td>
+                        </tr>
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Cognifyz Internship Project | Student Registration System
+    </footer>
+
+</div>
+
+<script>
+    function searchStudents() {
+        const input = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        const rows = document.querySelectorAll("#studentTable tbody tr");
+
+        rows.forEach(row => {
+            row.style.display = row.innerText.toLowerCase()
+                .includes(input) ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
