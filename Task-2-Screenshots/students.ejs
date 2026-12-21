@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Students | Cognifyz</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="success-card">
+
+            <h1>Registered Students</h1>
+
+            <p class="success-text">
+                Cognifyz Internship – Student Records
+            </p>
+
+            <h2 style="margin: 25px 0;">
+                Total Registrations: <%= students.length %>
+            </h2>
+
+            <% if (students.length === 0) { %>
+
+                <p>No student registrations available yet.</p>
+
+            <% } else { %>
+
+                <% students.forEach((student, index) => { %>
+
+                    <div class="details">
+
+                        <h2>Student <%= index + 1 %></h2>
+
+                        <p><strong>Registration ID:</strong> <%= student.id %></p>
+                        <p><strong>Name:</strong> <%= student.name %></p>
+                        <p><strong>Email:</strong> <%= student.email %></p>
+                        <p><strong>Phone:</strong> <%= student.phone %></p>
+                        <p><strong>College:</strong> <%= student.college %></p>
+                        <p><strong>Course:</strong> <%= student.course %></p>
+                        <p><strong>Registered At:</strong> <%= student.registeredAt %></p>
+
+                    </div>
+
+                <% }); %>
+
+            <% } %>
+
+            <a href="/" class="back-button">
+                Register New Student
+            </a>
+
+            <p class="footer">
+                © 2026 Cognifyz Internship Project
+            </p>
+
+        </div>
+    </div>
+
+</body>
+</html>

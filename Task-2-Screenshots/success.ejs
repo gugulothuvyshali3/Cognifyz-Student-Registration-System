@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful | Cognifyz</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Application Submitted!</h1>
+
+            <p class="success-text">
+                Congratulations! Your student application
+                has been validated and stored successfully.
+            </p>
+
+            <div class="details">
+
+                <h2>Student Registration Details</h2>
+
+                <p><strong>Registration ID:</strong> <%= id %></p>
+
+                <p><strong>Full Name:</strong> <%= name %></p>
+
+                <p><strong>Email Address:</strong> <%= email %></p>
+
+                <p><strong>Phone Number:</strong> <%= phone %></p>
+
+                <p><strong>College:</strong> <%= college %></p>
+
+                <p><strong>Course:</strong> <%= course %></p>
+
+                <p><strong>Registered At:</strong> <%= registeredAt %></p>
+
+            </div>
+
+            <a href="/" class="back-button">
+                Register Another Student
+            </a>
+
+            <a href="/students" class="back-button"
+               style="margin-top: 12px; background: #334155;">
+                View Registered Students
+            </a>
+
+            <p class="footer">
+                © 2026 Cognifyz Internship Project
+            </p>
+
+        </div>
+    </div>
+
+</body>
+</html>
